@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Quản trị";
+}
+
+<section class="product-tile product-tile-dark">
+    <div class="tile-inner">
+        <div class="tile-eyebrow">Areas/Admin</div>
+        <h1 class="tile-title">Quản trị Cửa Hàng Táo.</h1>
+        <p class="tile-copy">Một khu quản lý gọn cho sản phẩm, danh mục và URL ảnh.</p>
+        <div class="tile-actions">
+            <a class="button-primary" asp-controller="Products" asp-action="Create">Thêm sản phẩm</a>
+            <a class="button-secondary-pill" asp-controller="Categories" asp-action="Index">Danh mục</a>
+        </div>
+    </div>
+</section>
+
+<section class="store-section">
+    <div class="container">
+        <div class="utility-grid">
+            <div class="admin-card">
+                <p class="text-muted mb-1">Sản phẩm</p>
+                <h2 class="section-heading mb-0">@ViewBag.ProductCount</h2>
+            </div>
+            <div class="admin-card">
+                <p class="text-muted mb-1">Danh mục</p>
+                <h2 class="section-heading mb-0">@ViewBag.CategoryCount</h2>
+            </div>
+            <div class="admin-card">
+                <p class="text-muted mb-1">Ảnh sản phẩm</p>
+                <h2 class="section-heading mb-0">@ViewBag.ImageCount</h2>
+            </div>
+        </div>
+
+        <div class="empty-state mt-4">
+            <h3 class="section-heading">Tài khoản demo</h3>
+            <p class="text-muted">Email: <strong>admin@cuahangtao.local</strong> · Mật khẩu: <strong>Admin123</strong></p>
+            <a class="button-secondary-pill" asp-area="" asp-controller="Home" asp-action="Index">Xem storefront</a>
+        </div>
+    </div>
+</section>

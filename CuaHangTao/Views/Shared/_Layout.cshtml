@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cửa Hàng Táo</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CuaHangTao.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @{
+        var selectedCategorySlug = Context.Request.Query["categorySlug"].ToString();
+    }
+    <header class="global-nav">
+        <nav class="container nav-shell">
+            <a class="apple-mark" asp-area="" asp-controller="Home" asp-action="Index" aria-label="Cửa Hàng Táo">●</a>
+            <a asp-area="" asp-controller="Home" asp-action="Index">Store</a>
+            <a class="@(selectedCategorySlug == "mac" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index" asp-route-categorySlug="mac" asp-fragment="products">Mac</a>
+            <a class="@(selectedCategorySlug == "iphone" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index" asp-route-categorySlug="iphone" asp-fragment="products">iPhone</a>
+            <a class="@(selectedCategorySlug == "ipad" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index" asp-route-categorySlug="ipad" asp-fragment="products">iPad</a>
+            <a class="@(selectedCategorySlug == "apple-watch" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index" asp-route-categorySlug="apple-watch" asp-fragment="products">Watch</a>
+            <a class="@(selectedCategorySlug == "airpods" ? "active" : "")" asp-area="" asp-controller="Home" asp-action="Index" asp-route-categorySlug="airpods" asp-fragment="products">AirPods</a>
+            <span class="nav-spacer"></span>
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a>
+            }
+            <partial name="_LoginPartial" />
+        </nav>
+    </header>
+
+    <div class="sub-nav-frosted">
+        <div class="container sub-nav-shell">
+            <a class="sub-nav-title" asp-area="" asp-controller="Home" asp-action="Index">Cửa Hàng Táo</a>
+            <div class="sub-nav-links">
+                <a asp-area="" asp-controller="Home" asp-action="Index" asp-fragment="products">Sản phẩm</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-area="Admin" asp-controller="Products" asp-action="Index">Quản lý</a>
+                    <a class="button-primary button-small" asp-area="Admin" asp-controller="Products" asp-action="Create">Thêm</a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <strong>Cửa Hàng Táo</strong>
+                    <a asp-area="" asp-controller="Home" asp-action="Index">Storefront</a>
+                    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin dashboard</a>
+                </div>
+                <div>
+                    <strong>Quản trị</strong>
+                    <a asp-area="Admin" asp-controller="Products" asp-action="Index">Sản phẩm</a>
+                    <a asp-area="Admin" asp-controller="Categories" asp-action="Index">Danh mục</a>
+                </div>
+                <div>
+                    <strong>Demo stack</strong>
+                    <span>.NET 8 MVC</span>
+                    <span>Identity + SQL Server</span>
+                </div>
+            </div>
+            <div class="footer-legal">Demo triển khai ứng dụng .NET 8. Không bao gồm giỏ hàng hoặc đặt hàng.</div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

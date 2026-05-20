@@ -1,0 +1,104 @@
+@model Product
+@{
+    ViewData["Title"] = Model.Name;
+    var images = Model.Images.OrderBy(image => image.SortOrder).ToList();
+    var primaryImage = images.FirstOrDefault()?.Url;
+    var hasImage = !string.IsNullOrWhiteSpace(primaryImage);
+    var hasDescription = !string.IsNullOrWhiteSpace(Model.Description);
+}
+
+<section class="detail-hero">
+    <div class="container">
+        <a class="text-link" asp-action="Index">‹ Quay lại cửa hàng</a>
+        <div class="detail-hero-grid">
+            <div class="detail-media-panel">
+                @if (hasImage)
+                {
+                    <img id="detail-main-image" class="detail-main-image" src="@primaryImage" alt="@Model.Name" />
+                }
+                else
+                {
+                    <div class="detail-image-placeholder">
+                        <span>Ảnh sản phẩm</span>
+                    </div>
+                }
+
+                @if (images.Count > 1)
+                {
+                    <div class="detail-thumb-grid" aria-label="Chọn ảnh sản phẩm">
+                        @for (var index = 0; index < images.Count; index++)
+                        {
+                            var image = images[index];
+                            <button class="detail-thumb-button @(index == 0 ? "active" : "")" type="button" data-image-url="@image.Url" aria-label="Xem ảnh @(index + 1)">
+                                <img src="@image.Url" alt="@Model.Name ảnh @(index + 1)" />
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+
+            <div class="detail-info-panel">
+                <div class="tile-eyebrow">@Model.Category?.Name</div>
+                <h1 class="detail-product-title">@Model.Name</h1>
+                <p class="detail-product-price">@Model.Price.ToString("N0") đ</p>
+
+                <div class="detail-description">
+                    <h2>Thông tin sản phẩm</h2>
+                    @if (hasDescription)
+                    {
+                        <p>@Model.Description</p>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Sản phẩm này chưa có mô tả. Admin có thể bổ sung mô tả trong trang chỉnh sửa sản phẩm.</p>
+                    }
+                </div>
+
+                <div class="detail-feature-strip">
+                    <div>
+                        <strong>Danh mục</strong>
+                        <span>@Model.Category?.Name</span>
+                    </div>
+                    <div>
+                        <strong>Hình ảnh</strong>
+                        <span>@(images.Count == 0 ? "Chưa có ảnh" : $"{images.Count} ảnh")</span>
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <a class="button-primary" asp-action="Index">Tiếp tục xem</a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a class="button-secondary-pill" asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@Model.Id">Sửa sản phẩm</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (() => {
+            const mainImage = document.getElementById("detail-main-image");
+            const buttons = document.querySelectorAll(".detail-thumb-button");
+
+            if (!mainImage || buttons.length === 0) {
+                return;
+            }
+
+            buttons.forEach((button) => {
+                button.addEventListener("click", () => {
+                    const imageUrl = button.dataset.imageUrl;
+                    if (!imageUrl) {
+                        return;
+                    }
+
+                    mainImage.src = imageUrl;
+                    buttons.forEach((item) => item.classList.remove("active"));
+                    button.classList.add("active");
+                });
+            });
+        })();
+    </script>
+}

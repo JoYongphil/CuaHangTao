@@ -1,0 +1,20 @@
+# Build output
+bin/
+obj/
+_verify_build/
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+
+# User secrets
+secrets.json
+**/secrets.json
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+

@@ -1,0 +1,100 @@
+@model ProductListViewModel
+@{
+    ViewData["Title"] = "Store";
+}
+
+<section class="product-tile product-tile-light">
+    <div class="tile-inner">
+        <div class="product-stage product-render">
+            <div class="tile-eyebrow">Cửa Hàng Táo</div>
+            <h1 class="tile-title">Mua sắm Apple theo cách tối giản.</h1>
+            <p class="tile-copy">Một storefront .NET 8 MVC với Identity, SQL Server và quản trị sản phẩm thật.</p>
+            <div class="tile-actions">
+                <a class="button-primary" href="#products">Xem sản phẩm</a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="button-secondary-pill" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Quản trị</a>
+                }
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<section id="products" class="store-section">
+    <div class="container">
+        <div class="d-flex flex-column flex-lg-row justify-content-between gap-4 mb-5">
+            <div>
+                <h2 class="section-heading mb-2">Sản phẩm</h2>
+                <p class="mb-0 text-muted">Tìm kiếm, lọc danh mục, sắp xếp và phân trang.</p>
+            </div>
+            <form class="search-panel" method="get">
+                <div class="row g-2">
+                    <div class="col-md-4">
+                        <input class="form-control search-input" name="search" value="@Model.Search" placeholder="Tìm sản phẩm" />
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" name="categoryId">
+                            <option value="">Tất cả</option>
+                            @foreach (var category in Model.Categories)
+                            {
+                                <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" name="sort">
+                            <option value="newest" selected="@(Model.Sort == "newest")">Mới nhất</option>
+                            <option value="price_asc" selected="@(Model.Sort == "price_asc")">Giá tăng</option>
+                            <option value="price_desc" selected="@(Model.Sort == "price_desc")">Giá giảm</option>
+                            <option value="name" selected="@(Model.Sort == "name")">Tên A-Z</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button class="button-primary" type="submit">Lọc</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        @if (!Model.Products.Any())
+        {
+            <div class="empty-state">
+                <h3 class="section-heading">Chưa có sản phẩm.</h3>
+                <p class="text-muted">Cửa hàng hiện chưa có sản phẩm nào.</p>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a class="button-primary" asp-area="Admin" asp-controller="Products" asp-action="Create">Thêm sản phẩm</a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="utility-grid">
+                @foreach (var product in Model.Products)
+                {
+                    var imageUrl = product.Images.OrderBy(image => image.SortOrder).FirstOrDefault()?.Url;
+                    <article class="store-card">
+                        <a class="store-card-media" asp-action="Details" asp-route-id="@product.Id">
+                            <img src="@imageUrl" alt="@product.Name" />
+                        </a>
+                        <div class="d-flex justify-content-between gap-3 mb-2">
+                            <h3 class="store-card-title">@product.Name</h3>
+                            <span class="price">@product.Price.ToString("N0") đ</span>
+                        </div>
+                        <p class="text-muted mb-2">@product.Category?.Name</p>
+                        <a class="text-link" asp-action="Details" asp-route-id="@product.Id">Xem chi tiết</a>
+                    </article>
+                }
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-5">
+                <span class="text-muted">Trang @Model.Page / @Model.TotalPages</span>
+                <div class="d-flex gap-2">
+                    <a class="button-pearl @(Model.Page <= 1 ? "disabled" : "")" asp-action="Index" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort" asp-route-page="@(Model.Page - 1)">Trước</a>
+                    <a class="button-pearl @(Model.Page >= Model.TotalPages ? "disabled" : "")" asp-action="Index" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort" asp-route-page="@(Model.Page + 1)">Sau</a>
+                </div>
+            </div>
+        }
+    </div>
+</section>

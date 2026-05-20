@@ -1,0 +1,46 @@
+@page
+@model CuaHangTao.Areas.Identity.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<section class="login-shell">
+    <div class="login-panel">
+        <div class="login-copy">
+            <div class="tile-eyebrow">Admin Access</div>
+            <h1 class="login-title">Đăng nhập Cửa Hàng Táo.</h1>
+            <p class="login-subtitle">Khu quản trị chỉ dành cho admin để quản lý danh mục và sản phẩm.</p>
+        </div>
+
+        <form id="account" method="post" class="login-card">
+            <h2>Admin</h2>
+            <p class="text-muted">Dùng tài khoản demo hoặc tài khoản admin đã tạo.</p>
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3" role="alert"></div>
+            <input type="hidden" asp-for="ReturnUrl" />
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                <label asp-for="Input.Email">Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="Mật khẩu" />
+                <label asp-for="Input.Password">Mật khẩu</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <label class="remember-row mb-4">
+                <input asp-for="Input.RememberMe" />
+                <span>Ghi nhớ đăng nhập</span>
+            </label>
+
+            <button id="login-submit" type="submit" class="button-primary w-100">Đăng nhập</button>
+
+        </form>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
